@@ -2,6 +2,7 @@ import { BellframeMark } from '@bellframe/ui';
 import { ArrowRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 
+import { AUTH_MOCK_ENABLED } from '../config';
 import type { AuthStatus } from '../auth/types';
 import { SignInGlance, SignInShowcase } from './SignInShowcase';
 
@@ -71,8 +72,9 @@ export function AuthGate({
             Your schedule, <span className="signin__highlight">right here.</span>
           </h1>
           <p className="signin__lede">
-            Sign in with your Example Academy Google account to see your classes and the countdown to
-            your next bell.
+            {AUTH_MOCK_ENABLED
+              ? 'Explore a fictional class schedule without a Google account.'
+              : 'Sign in with your school Google account to see your classes and the countdown to your next bell.'}
           </p>
           <button
             className="signin__google"
@@ -81,8 +83,14 @@ export function AuthGate({
             disabled={busy}
             aria-busy={busy}
           >
-            <GoogleMark />
-            <span>{busy ? 'Opening Google…' : 'Continue with Google'}</span>
+            {!AUTH_MOCK_ENABLED && <GoogleMark />}
+            <span>
+              {AUTH_MOCK_ENABLED
+                ? 'Open demo schedule'
+                : busy
+                  ? 'Opening Google…'
+                  : 'Continue with Google'}
+            </span>
             <ArrowRight className="signin__arrow" aria-hidden />
           </button>
           {message ? (
@@ -96,13 +104,17 @@ export function AuthGate({
             </div>
           ) : null}
         </div>
-        <p className="signin__legal">
-          Bellframe only sees your school email and name.
-          <br className="signin__break" /> No Gmail or Drive access.{' '}
-          <a href={PRIVACY_POLICY_URL} target="_blank" rel="noreferrer">
-            Privacy policy
-          </a>
-        </p>
+        {AUTH_MOCK_ENABLED ? (
+          <p className="signin__legal">Local demo · No sign-in required</p>
+        ) : (
+          <p className="signin__legal">
+            Bellframe only sees your school email and name.
+            <br className="signin__break" /> No Gmail or Drive access.{' '}
+            <a href={PRIVACY_POLICY_URL} target="_blank" rel="noreferrer">
+              Privacy policy
+            </a>
+          </p>
+        )}
       </div>
       <SignInGlance />
       {fullscreen ? <SignInShowcase /> : null}

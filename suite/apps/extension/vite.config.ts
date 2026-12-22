@@ -46,7 +46,9 @@ function bellframePopupStyles(): Plugin {
     name: 'bellframe-popup-styles',
     enforce: 'pre',
     resolveId(source) {
-      return source.startsWith('virtual:bellframe-') && source.endsWith('.css') ? `\0${source}` : null;
+      return source.startsWith('virtual:bellframe-') && source.endsWith('.css')
+        ? `\0${source}`
+        : null;
     },
     load(id) {
       if (!id.startsWith(virtualPrefix) || !id.endsWith('.css')) return null;
@@ -98,8 +100,15 @@ function bellframeManifest(apiBaseUrl: string | undefined): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, fileURLToPath(new URL('../..', import.meta.url)), 'VITE_');
+export default defineConfig(({ mode, command }) => {
+  const demo = mode === 'demo' && command === 'serve';
+  if (mode === 'demo' && !demo) throw new Error('Demo mode is development-only.');
+  const env: Record<string, string> = demo
+    ? {}
+    : loadEnv(mode, fileURLToPath(new URL('../..', import.meta.url)), 'VITE_');
+  if (command === 'build' && env.VITE_ENABLE_AUTH_MOCK?.toLowerCase() === 'true') {
+    throw new Error('Mock authentication is only available in development.');
+  }
   if (mode === 'production') {
     const apiBaseUrl = env.VITE_API_BASE_URL?.replace(/\/$/, '');
     if (apiBaseUrl !== PRODUCTION_API_BASE_URL) {
@@ -108,7 +117,10 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-    envDir: fileURLToPath(new URL('../..', import.meta.url)),
+    // A local demo must ignore any operator settings, including inherited VITE_* values.
+    envDir: demo ? false : fileURLToPath(new URL('../..', import.meta.url)),
+    envPrefix: demo ? [] : 'VITE_',
+    define: demo ? { 'import.meta.env.VITE_ENABLE_AUTH_MOCK': JSON.stringify('true') } : {},
     plugins: [bellframePopupStyles(), react(), bellframeManifest(env.VITE_API_BASE_URL)],
     resolve: {
       dedupe: ['react', 'react-dom'],

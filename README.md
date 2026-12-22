@@ -1,54 +1,72 @@
 # Bellframe
 
-Bellframe is a school scheduling system with a browser extension, an admin panel and a standalone TypeScript library. Staff assign schedules to specific dates. Students see the current class, the next bell and a countdown in Chrome.
+Bellframe gives staff a calendar for assigning school schedules and students a Chrome popup that counts down to the next class. A standalone TypeScript library provides the same kind of timing calculation for other applications.
 
-## School deployment
+[Run the apps](#run-the-apps) · [Try the library](#try-the-library) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-The [TPSTime project](https://github.com/JosFa1/tpstime) uses the scheduling system that Bellframe grew out of. The maintainer reports that **more than 1,000 people use the system each school day**. This count covers the existing school deployment. Bellframe is the generalized public edition.
+## Visual tour
 
-A schedule change can affect hundreds of countdowns at once. Administrators can preview a special day before publishing it. Students can see the next class and time remaining, even when the extension has to fall back to its last synced schedule.
+These screenshots show fictional schedules and scores in the local demo. The clock and dates depend on when you run it.
 
-## Choose a starting point
-
-| Project | What it includes |
+| Admin calendar | Student popup |
 | --- | --- |
-| [Admin panel](suite/apps/admin) | Calendar, templates, day overrides, draft recovery, previews, house scores and role management |
-| [Chrome extension](suite/apps/extension) | Popup, side panel, offline cache, personal class names, timers and study tools |
-| [Shared app packages](suite/packages) | Schedule contracts, validation, synchronization helpers and interface components |
-| [Standalone engine](src) | Small TypeScript library for timetable and countdown integrations |
+| [![Week calendar with assigned templates and the selected date](docs/images/calendar.png)](docs/images/calendar.png) | [![Popup showing time until the next class and fictional house standings](docs/images/popup.png)](docs/images/popup.png) |
+| Select a date to inspect its blocks or change its schedule. | Open House Points on the Time tab to see standings beside the countdown. |
 
-Follow the [app setup guide](suite/README.md) to run both clients locally with fictional schedules. The root commands below are for the standalone library.
+### Run the apps
 
-## Try the engine locally
-
-Use Node.js 24 and pnpm 11.9.0.
+Use Node.js 24 and pnpm 11.9.0. Start in a fresh checkout and browser profile. The demo needs no account, keys or database.
 
 ~~~sh
 git clone https://github.com/DarxJason/Bellframe.git
-cd Bellframe
+cd Bellframe/suite
 pnpm install --frozen-lockfile
-pnpm test
+pnpm demo
 ~~~
 
-The tests build the library. Save this example as example.mjs in the project root and run it with Node.
+1. Open the [admin calendar](http://127.0.0.1:4173/schedule). Choose **Week** and select Monday in the sample week. The field trip warning is an example of a long block flagged for review.
+2. Choose **Preview**. With A Schedule, Upper School and 09:12 selected, Period 1P has **28 minutes remaining**. Set the time to 09:40. The preview switches to **Passing time** with five minutes until Period 2P. Press Escape to return to the calendar.
+3. Open the [extension popup](http://127.0.0.1:4174/popup.html) in a second tab at least 800 pixels wide. Choose **Open demo schedule**. Skip the optional tour and select **Schedule** to browse days. Return to **Time** to try the widgets.
+
+[![Admin Preview showing the fictional draft at 09:12](docs/images/preview.png)](docs/images/preview.png)
+
+The two demos use separate local stores. Admin Preview reflects draft changes. The standalone popup uses its own fictional week. Stop the servers with Ctrl+C. See [app setup and build instructions](suite/README.md) for the connected-service boundaries and unpacked extension build.
+
+## Try the library
+
+From the repository root, run the following commands. The library has its own lockfile and requires no browser.
+
+~~~sh
+pnpm install --frozen-lockfile
+pnpm example
+pnpm check
+~~~
+
+The [executable example](examples/day.mjs) evaluates a [fictional day in Paris](examples/day.json) at five fixed UTC instants. It checks each result, including the transition from class to passing time.
+
+~~~text
+09:30 UTC Studio is in progress 1800s remaining
+10:00 UTC Passing time until Robotics 600s remaining
+~~~
+
+To try a different instant, use this in a module at the repository root after building.
 
 ~~~js
 import { evaluateSchedule } from './dist/index.js';
+import day from './examples/day.json' with { type: 'json' };
 
-const result = evaluateSchedule({
-  now: new Date('2030-01-14T09:30:00Z'),
-  calendarDate: '2030-01-14',
-  timezone: 'Europe/Paris',
-  isSchoolDay: true,
-  blocks: [{
-    id: 'a', name: 'Studio', type: 'class', sortOrder: 0,
-    startTime: '10:00', endTime: '11:00',
-  }],
-});
-
-console.log(result.state, result.currentBlock?.name, result.secondsRemaining);
-// active-block Studio 1800
+const result = evaluateSchedule({ ...day, now: new Date('2030-01-14T10:00:00Z') });
+console.log(result.state, result.nextBlock?.name, result.secondsRemaining);
+// between-blocks Robotics 600
 ~~~
+
+The root check builds and tests the library and runs the example. The [app workspace](suite/) has a separate check. The [CI workflow](.github/workflows/ci.yml) defines separate jobs for both.
+
+## Origin and usage
+
+Bellframe is a generalized copy of scheduling software developed for [TPSTime](https://github.com/JosFa1/tpstime). The maintainer estimates that **more than 1,000 people use the original system each school day**. The link documents the project’s origin. The estimate has no independent verification and measures only the original deployment. Bellframe adoption has not been established.
+
+The public edition includes the [admin client](suite/apps/admin/), [extension](suite/apps/extension/), [shared packages](suite/packages/) and [standalone engine](src/). It excludes the original website, hosted backend, production settings and school records. See the [maintenance guide](docs/maintenance.md) for how to document future use.
 
 ## Schedule rules
 
@@ -57,9 +75,9 @@ console.log(result.state, result.currentBlock?.name, result.secondsRemaining);
 - During passing time the countdown targets the next non-passing block when available. Progress ranges from zero to one.
 - Use validateScheduleBlocks before accepting edits. Check valid and issues for duplicate IDs, overlaps and invalid times. The evaluator can display a partial schedule with warnings even if validation fails.
 
-## Contributing
+## Participate
 
-Include a synthetic timetable, expected result and regression test with behavior changes. Keep real schedules, user information and credentials out of issues and pull requests.
+See [contributing](CONTRIBUTING.md) for synthetic bug reports and test commands, [maintenance](docs/maintenance.md) for review and release checks, and [security](SECURITY.md) for sensitive reports.
 
 ## License
 

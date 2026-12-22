@@ -5,9 +5,11 @@ import react from '@vitejs/plugin-react';
 
 import { isPublicSupabaseKey, PRODUCTION_SUPABASE_URL } from './src/data/repository';
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
+  const demo = mode === 'demo' && command === 'serve';
+  if (mode === 'demo' && !demo) throw new Error('Demo mode is development-only.');
   const envDir = fileURLToPath(new URL('../..', import.meta.url));
-  const env = loadEnv(mode, envDir, 'VITE_');
+  const env: Record<string, string> = demo ? {} : loadEnv(mode, envDir, 'VITE_');
   if (mode === 'production') {
     if (env.VITE_SUPABASE_URL !== PRODUCTION_SUPABASE_URL) {
       throw new Error(`VITE_SUPABASE_URL must be ${PRODUCTION_SUPABASE_URL} for production.`);
@@ -18,7 +20,10 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-    envDir,
+    // A local demo must ignore any operator settings, including inherited VITE_* values.
+    envDir: demo ? false : envDir,
+    envPrefix: demo ? [] : 'VITE_',
+    define: demo ? { 'import.meta.env.VITE_ADMIN_DEMO_MODE': JSON.stringify('true') } : {},
     plugins: [react()],
     resolve: {
       dedupe: ['react', 'react-dom'],

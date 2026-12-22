@@ -46,3 +46,10 @@ test('local noon follows daylight saving across a calendar day', () => {
   const day = '2030-03-30';
   assert.equal(noon(addDaysToIsoDate(day, 1)) - noon(day), 23 * 3600000);
 });
+
+test('malformed entries produce issues and preserve usable blocks', () => {
+  const result = validateScheduleBlocks([null, block, undefined]);
+  assert.equal(result.valid, false);
+  assert.deepEqual(result.issues.map(issue => issue.code), ['invalid-block', 'invalid-block']);
+  assert.deepEqual(result.sortedBlocks, [block]);
+});

@@ -60,7 +60,7 @@ export function validateScheduleBlocks(
 
   input.forEach((candidate, index) => {
     if (
-      typeof candidate.startTime === 'string' &&
+      typeof candidate?.startTime === 'string' &&
       typeof candidate.endTime === 'string' &&
       /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(candidate.startTime) &&
       /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(candidate.endTime) &&

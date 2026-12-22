@@ -1,0 +1,9 @@
+{
+  "calendarDate": "2030-01-14",
+  "timezone": "Europe/Paris",
+  "isSchoolDay": true,
+  "blocks": [
+    { "id": "art", "name": "Studio", "type": "class", "startTime": "10:00", "endTime": "11:00", "sortOrder": 0 },
+    { "id": "lab", "name": "Robotics", "type": "class", "startTime": "11:10", "endTime": "12:00", "sortOrder": 1 }
+  ]
+}

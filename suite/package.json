@@ -17,13 +17,14 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "lint": "pnpm -r --if-present lint",
     "test": "pnpm test:unit",
-    "test:unit": "pnpm -r --if-present test",
+    "test:unit": "pnpm -r --workspace-concurrency=1 --if-present test --maxWorkers=2",
     "test:coverage": "pnpm -r --if-present test:coverage",
     "verify:manifest": "node scripts/verify-manifest.mjs",
     "verify:extension-performance": "node scripts/verify-extension-performance.mjs",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm verify:manifest && pnpm verify:extension-performance",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "demo": "pnpm --parallel --filter @bellframe/admin --filter @bellframe/extension run demo"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

@@ -1,38 +1,29 @@
-# Bellframe apps
+# Bellframe app workspace
 
-Run these commands from the suite directory with Node.js 24 and pnpm 11.9.0. The app workspace includes its own shared core and UI packages. It builds independently of the standalone library at the repository root.
+Use a full checkout and run the commands in this guide inside `suite/`. The standalone library has a separate lockfile. Use Node.js 24 and pnpm 11.9.0.
 
 ## Local demo
 
 ~~~sh
 pnpm install --frozen-lockfile
-pnpm dev
+pnpm demo
 ~~~
 
-Open the admin URL printed by Vite and use /schedule. With no configuration the development server uses browser-local data. Try changing a day, opening Preview, saving the draft and reloading. Demo publishing stays in that browser.
+Open the [admin calendar](http://127.0.0.1:4173/schedule) and [popup](http://127.0.0.1:4174/popup.html). The demo binds to loopback and requires both ports. If either is busy, close the conflicting local server before retrying. Stop the demo with Ctrl+C.
 
-To try the popup without an identity provider, put the following in a local .env.development.local file before starting Vite.
+Demo mode ignores operator environment files and VITE settings. It selects browser-local persistence and a mock account. Use a fresh browser profile and fictional data only. Neither app needs a live tenant. The admin and popup run on separate origins. A simulated publication does not change the popup. The admin Preview renders draft changes.
 
-~~~ini
-VITE_ADMIN_DEMO_MODE=true
-VITE_ENABLE_AUTH_MOCK=true
-~~~
-
-Open /popup.html on the extension development URL and select **Continue with Google** to use the development mock. Both clients use synthetic fixtures. A demo publication in the admin panel does not update the extension. Chrome-specific features such as toolbar actions and alarms require an unpacked build.
+For the full [visual tour](../README.md#visual-tour), open the popup at 800 by 600 pixels or larger. The [side panel](http://127.0.0.1:4174/sidepanel.html) provides a narrow layout. Toolbar actions and alarms need Chrome extension APIs. The browser preview does not exercise them.
 
 ## Build and verify
 
-Copy .env.example to .env in a fresh checkout for an offline build with placeholder configuration. The sample key has no access to any service. These builds are for checking the package layout. Production authentication requires a configured backend.
+In a clean checkout copy `.env.example` to `.env.production.local` in this directory. Use `cp .env.example .env.production.local` in a POSIX shell or `Copy-Item .env.example .env.production.local` in PowerShell. Keep any existing operator files separate. Never use live values for verification.
 
 ~~~sh
 pnpm check
 ~~~
 
-For a machine with limited memory, run the tests with fewer workers.
-
-~~~sh
-pnpm -r --workspace-concurrency=1 test --maxWorkers=2
-~~~
+The check runs lint, type checking, tests, both builds, manifest verification and extension performance checks. Tests run one workspace at a time with at most two workers per package. Use `pnpm test` for just the unit tests. The example values make the package buildable. They cannot authenticate a real user.
 
 Build outputs are dist/admin and dist/extension. In Chrome, enable Developer mode on chrome://extensions and select Load unpacked with dist/extension. Register the resulting extension ID with your own authentication service.
 

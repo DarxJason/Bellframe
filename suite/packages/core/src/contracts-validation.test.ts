@@ -167,6 +167,14 @@ describe('canonical schemas', () => {
 });
 
 describe('admin schedule validation', () => {
+  it('reports null entries without dropping the valid blocks', () => {
+    const valid = makeBlock();
+    const result = validateScheduleBlocks([null, valid] as ScheduleBlock[]);
+    expect(result.valid).toBe(false);
+    expect(result.issues.map((issue) => issue.code)).toEqual(['invalid-block']);
+    expect(result.sortedBlocks).toEqual([valid]);
+  });
+
   it('rejects end times that are not after start times', () => {
     const result = validateScheduleBlocks([makeBlock({ endTime: '08:00' })]);
     expect(result.valid).toBe(false);
