@@ -1,8 +1,25 @@
 # Bellframe
 
-A TypeScript library for timetable dashboards and countdown widgets. Given a local schedule and an instant, Bellframe tells you which block is active, what comes next and how many seconds remain. It uses native Intl time zones and Zod validation. No server or account is required.
+Bellframe is a school scheduling system with a browser extension, an admin panel and a standalone TypeScript library. Staff assign schedules to specific dates. Students see the current class, the next bell and a countdown in Chrome.
 
-## Try it locally
+## School deployment
+
+The [TPSTime project](https://github.com/JosFa1/tpstime) uses the scheduling system that Bellframe grew out of. The maintainer reports that **more than 1,000 people use the system each school day**. This count covers the existing school deployment. Bellframe is the generalized public edition.
+
+A schedule change can affect hundreds of countdowns at once. Administrators can preview a special day before publishing it. Students can see the next class and time remaining, even when the extension has to fall back to its last synced schedule.
+
+## Choose a starting point
+
+| Project | What it includes |
+| --- | --- |
+| [Admin panel](suite/apps/admin) | Calendar, templates, day overrides, draft recovery, previews, house scores and role management |
+| [Chrome extension](suite/apps/extension) | Popup, side panel, offline cache, personal class names, timers and study tools |
+| [Shared app packages](suite/packages) | Schedule contracts, validation, synchronization helpers and interface components |
+| [Standalone engine](src) | Small TypeScript library for timetable and countdown integrations |
+
+Follow the [app setup guide](suite/README.md) to run both clients locally with fictional schedules. The root commands below are for the standalone library.
+
+## Try the engine locally
 
 Use Node.js 24 and pnpm 11.9.0.
 

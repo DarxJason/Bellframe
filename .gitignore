@@ -4,3 +4,8 @@ dist/
 *.pem
 *.key
 coverage/
+
+*.log
+*.tsbuildinfo
+.playwright-cli/
+!.env.example

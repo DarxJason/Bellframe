@@ -1,0 +1,40 @@
+{
+  "name": "bellframe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Example Academy schedule extension and administration workspace",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @bellframe/admin --filter @bellframe/extension dev",
+    "dev:admin": "pnpm --filter @bellframe/admin dev",
+    "dev:extension": "pnpm --filter @bellframe/extension dev",
+    "build": "pnpm run build:admin && pnpm run build:extension",
+    "build:admin": "pnpm --filter @bellframe/admin build",
+    "build:extension": "pnpm --filter @bellframe/extension build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "pnpm -r --if-present lint",
+    "test": "pnpm test:unit",
+    "test:unit": "pnpm -r --if-present test",
+    "test:coverage": "pnpm -r --if-present test:coverage",
+    "verify:manifest": "node scripts/verify-manifest.mjs",
+    "verify:extension-performance": "node scripts/verify-extension-performance.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm verify:manifest && pnpm verify:extension-performance",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.3",
+    "globals": "17.7.0",
+    "prettier": "3.9.5",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.64.0"
+  },
+  "license": "AGPL-3.0-only"
+}

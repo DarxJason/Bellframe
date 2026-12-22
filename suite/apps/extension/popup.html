@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/icons/icon32.png" />
+    <title>Bellframe</title>
+    <style>
+      @font-face {
+        font-family: 'Inter';
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url('/fonts/inter-latin.woff2') format('woff2');
+      }
+
+      :root {
+        --bellframe-bg: #f6f8fc;
+        --bellframe-surface: #ffffff;
+        --bellframe-surface-strong: #ffffff;
+        --bellframe-surface-subtle: #eef3fb;
+        --bellframe-text: #071a39;
+        --bellframe-text-muted: #52627a;
+        --bellframe-border: #d9e1ee;
+        --bellframe-accent: #246bfe;
+        --bellframe-accent-strong: #174fc4;
+        --bellframe-backdrop: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 800px;
+        height: 600px;
+        min-height: 0;
+        margin: 0;
+        background: var(--bellframe-bg);
+        color: var(--bellframe-text);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+      }
+
+      body {
+        overflow: hidden;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .bellframe-instant {
+        display: flex;
+        min-height: 600px;
+        flex-direction: column;
+        background-color: var(--bellframe-bg);
+        background-image: var(--bellframe-background-image, none);
+        background-position: center;
+        background-size: cover;
+      }
+
+      .bellframe-instant__loading {
+        display: flex;
+        min-height: 600px;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 14px;
+        padding: 24px;
+        text-align: center;
+      }
+
+      .bellframe-instant__loading-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .bellframe-instant__loading-brand .bellframe-instant__mark {
+        width: 30px;
+        height: 30px;
+      }
+
+      .bellframe-instant__loading-brand .bellframe-instant__title {
+        font-size: 23px;
+      }
+
+      .bellframe-instant__loading-copy {
+        margin: -4px 0 0;
+        color: var(--bellframe-text-muted);
+        font-size: 13px;
+        font-weight: 550;
+      }
+
+      .bellframe-instant:not([data-instant-ready='true']) > .bellframe-instant__header,
+      .bellframe-instant:not([data-instant-ready='true']) > .bellframe-instant__body,
+      .bellframe-instant[data-instant-ready='true'] > .bellframe-instant__loading {
+        display: none;
+      }
+
+      .bellframe-instant__header {
+        display: flex;
+        min-height: 58px;
+        align-items: center;
+        gap: 12px;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--bellframe-border);
+        background: var(--bellframe-surface-strong);
+      }
+
+      .bellframe-instant__brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .bellframe-instant__mark {
+        display: block;
+        width: 27px;
+        height: 27px;
+        object-fit: contain;
+      }
+
+      .bellframe-instant__school {
+        margin: 0;
+        color: var(--bellframe-text-muted);
+        font-size: 14px;
+        font-weight: 520;
+        white-space: nowrap;
+      }
+
+      .bellframe-instant__title {
+        margin: 0;
+        color: var(--bellframe-text);
+        font-size: 20px;
+        font-weight: 720;
+        letter-spacing: -0.035em;
+        line-height: 1;
+      }
+
+      .bellframe-instant__title > span {
+        color: var(--bellframe-accent);
+      }
+
+      .bellframe-instant__divider {
+        width: 1px;
+        height: 22px;
+        margin: 0 3px;
+        background: var(--bellframe-border);
+      }
+
+      .bellframe-instant__body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 16px 16px;
+      }
+
+      .bellframe-instant__countdown {
+        display: flex;
+        min-height: 320px;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 22px 18px;
+        text-align: center;
+      }
+
+      .bellframe-instant__heading {
+        margin: 0 0 8px;
+        color: var(--bellframe-text-muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .bellframe-instant__primary {
+        margin: 0;
+        color: var(--bellframe-text);
+        font-size: 30px;
+        font-weight: 620;
+        line-height: 1.04;
+        letter-spacing: -0.04em;
+      }
+
+      .bellframe-instant__secondary,
+      .bellframe-instant__suffix,
+      .bellframe-instant__range,
+      .bellframe-instant__date,
+      .bellframe-instant__status {
+        margin: 8px 0 0;
+        color: var(--bellframe-text-muted);
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      .bellframe-instant__timer {
+        margin: 14px 0 0;
+        color: var(--bellframe-accent-strong);
+        font-size: 78px;
+        font-weight: 620;
+        line-height: 0.86;
+        letter-spacing: -0.075em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .bellframe-instant__launch-progress {
+        width: 132px;
+        height: 7px;
+        margin-top: 22px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: var(--bellframe-surface-subtle);
+      }
+
+      .bellframe-instant__launch-progress > span {
+        display: block;
+        width: 42%;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--bellframe-accent);
+        animation: bellframe-instant-loader 1.1s ease-in-out infinite alternate;
+      }
+
+      .bellframe-instant[data-instant-ready='true'] .bellframe-instant__launch-progress {
+        display: none;
+      }
+
+      .bellframe-instant__progress {
+        height: 10px;
+        width: min(82%, 280px);
+        margin-top: 14px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: var(--bellframe-surface-subtle);
+      }
+
+      .bellframe-instant__progress-bar {
+        display: block;
+        width: 0%;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--bellframe-accent);
+      }
+
+      .bellframe-instant__footer {
+        margin-top: auto;
+        padding: 12px 2px 2px;
+        border-top: 1px solid var(--bellframe-border);
+        text-align: center;
+      }
+
+      .bellframe-instant[data-focus-mode='true'] {
+        display: grid;
+        min-height: 600px;
+        place-items: center;
+        padding: 18px;
+        color: #000000;
+        background: #ffffff;
+        background-image: none;
+      }
+
+      .bellframe-instant[data-focus-mode='true'] .bellframe-instant__header,
+      .bellframe-instant[data-focus-mode='true'] .bellframe-instant__footer {
+        display: none;
+      }
+
+      .bellframe-instant[data-focus-mode='true'] .bellframe-instant__body,
+      .bellframe-instant[data-focus-mode='true'] .bellframe-instant__countdown {
+        display: contents;
+      }
+
+      .bellframe-instant[data-focus-mode='true'] .bellframe-instant__timer {
+        display: block !important;
+        margin: 0;
+        color: #000000;
+        font-size: clamp(8rem, 38vmin, 34rem);
+        font-weight: 800;
+        letter-spacing: -0.08em;
+        line-height: 0.9;
+        text-align: center;
+      }
+
+      .bellframe-instant[data-background-image='true'] {
+        position: relative;
+        isolation: isolate;
+      }
+
+      .bellframe-instant[data-background-image='true']::before {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        background: color-mix(in srgb, var(--bellframe-backdrop) 36%, transparent);
+        content: '';
+        pointer-events: none;
+      }
+
+      .bellframe-instant[data-background-image='true'] > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .bellframe-instant[data-visual-style='neo'] {
+        --bellframe-bg: #ebecf0;
+        --bellframe-surface: #ebecf0;
+        --bellframe-surface-subtle: #ebecf0;
+        --bellframe-text: #4a5367;
+        --bellframe-text-muted: #5f6a80;
+        --bellframe-border: #c3c8d3;
+        --bellframe-accent: #1976d2;
+        --bellframe-accent-strong: #1976d2;
+        --bellframe-backdrop: #ebecf0;
+        font-family: Inter, sans-serif;
+        font-kerning: normal;
+      }
+      /* Match the mounted neumorphic popup during the instant startup frame. */
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__header {
+        min-height: 48px;
+        padding-inline: 12px;
+        border: 3px solid transparent;
+        background: var(--bellframe-surface);
+        box-shadow:
+          6px 6px 12px -4px rgb(72 79 96 / 24%),
+          -5px -5px 11px -3px rgb(255 255 255 / 92%);
+        animation: none;
+      }
+
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__mark {
+        width: 25px;
+        height: 25px;
+      }
+
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__body {
+        gap: 12px;
+        padding: 14px;
+      }
+
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__countdown {
+        min-height: 280px;
+        padding: 16px;
+        border-radius: 24px 24px 10px 10px;
+        background: #ebecf1;
+        box-shadow:
+          inset 1.5px 1.5px 3px #cbcbcb,
+          inset -1.5px -1.5px 3px #fff;
+      }
+
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__heading {
+        margin-bottom: 6px;
+        padding-bottom: 0;
+        border-bottom: 0;
+        color: var(--bellframe-text-muted);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        animation: none;
+      }
+
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__primary,
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__secondary,
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__timer,
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__range,
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__progress {
+        animation: none;
+      }
+
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__primary {
+        max-width: 300px;
+        font-size: 28px;
+        font-weight: 650;
+      }
+
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__timer {
+        font-size: 80px;
+        font-weight: 550;
+      }
+
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__launch-progress,
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__progress {
+        height: 12px;
+        border: 3px solid transparent;
+        border-radius: 12px;
+        background: var(--bellframe-surface);
+        box-shadow:
+          6px 6px 12px -4px rgb(72 79 96 / 24%),
+          -5px -5px 11px -3px rgb(255 255 255 / 92%);
+      }
+
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__launch-progress > span,
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__progress-bar {
+        background: linear-gradient(90deg, #1976d2, #36d7e0);
+      }
+
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__launch-progress {
+        margin-top: 18px;
+        animation: none;
+      }
+
+      .bellframe-instant[data-visual-style='neo'] .bellframe-instant__footer {
+        padding: 10px 12px;
+        border: 3px solid transparent;
+        border-radius: 24px;
+        background: var(--bellframe-surface);
+        box-shadow:
+          6px 6px 12px -4px rgb(72 79 96 / 24%),
+          -5px -5px 11px -3px rgb(255 255 255 / 92%);
+      }
+
+      .bellframe-instant:not([data-instant-ready='true']) .bellframe-instant__launch-progress {
+        width: 104px;
+        height: 5px;
+        margin-top: 0;
+        border: 0;
+        background: color-mix(in srgb, var(--bellframe-text-muted) 18%, transparent);
+        box-shadow: none;
+      }
+
+      @keyframes bellframe-instant-loader {
+        to {
+          transform: translateX(138%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bellframe-instant *,
+        .bellframe-instant *::before,
+        .bellframe-instant *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      .bellframe-instant[data-reduced-motion='true'] *,
+      .bellframe-instant[data-reduced-motion='true'] *::before,
+      .bellframe-instant[data-reduced-motion='true'] *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .bellframe-instant[data-reduced-motion='true'] {
+        animation: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <section
+        id="bellframe-instant-root"
+        class="bellframe-instant"
+        data-theme="light"
+        data-visual-style="neo"
+        aria-label="Bellframe"
+      >
+        <div class="bellframe-instant__loading" aria-label="Loading Bellframe">
+          <div class="bellframe-instant__loading-brand">
+            <img
+              class="bellframe-instant__mark"
+              src="/icons/icon32.png"
+              width="32"
+              height="32"
+              alt=""
+            />
+            <p class="bellframe-instant__title" aria-label="Bellframe">Bell<span>frame</span></p>
+          </div>
+          <div class="bellframe-instant__launch-progress" aria-hidden="true"><span></span></div>
+          <p class="bellframe-instant__loading-copy">Loading...</p>
+        </div>
+        <header class="bellframe-instant__header">
+          <div class="bellframe-instant__brand">
+            <img
+              class="bellframe-instant__mark"
+              src="/icons/icon32.png"
+              width="32"
+              height="32"
+              alt=""
+            />
+            <p class="bellframe-instant__title" aria-label="Bellframe">Bell<span>frame</span></p>
+            <span class="bellframe-instant__divider" aria-hidden="true"></span>
+            <p class="bellframe-instant__school">Example Academy</p>
+          </div>
+        </header>
+        <main class="bellframe-instant__body">
+          <section class="bellframe-instant__countdown" aria-label="Current schedule status">
+            <p class="bellframe-instant__heading" id="bellframe-instant-heading">Starting</p>
+            <h1 class="bellframe-instant__primary" id="bellframe-instant-primary">Bellframe</h1>
+            <p class="bellframe-instant__secondary" id="bellframe-instant-secondary" hidden></p>
+            <p class="bellframe-instant__timer" id="bellframe-instant-timer" hidden></p>
+            <p class="bellframe-instant__suffix" id="bellframe-instant-suffix" hidden></p>
+            <p class="bellframe-instant__range" id="bellframe-instant-range" hidden></p>
+            <div
+              class="bellframe-instant__progress"
+              id="bellframe-instant-progress"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              hidden
+            >
+              <span class="bellframe-instant__progress-bar" id="bellframe-instant-progress-bar"></span>
+            </div>
+          </section>
+          <footer class="bellframe-instant__footer">
+            <p class="bellframe-instant__status" id="bellframe-instant-status">Loading schedule</p>
+            <p class="bellframe-instant__date" id="bellframe-instant-date" hidden></p>
+          </footer>
+        </main>
+      </section>
+    </div>
+    <script type="module" src="/src/popup/instant.ts"></script>
+  </body>
+</html>

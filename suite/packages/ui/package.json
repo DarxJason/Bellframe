@@ -1,0 +1,39 @@
+{
+  "name": "@bellframe/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "./src/styles.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./house-logo": "./src/HouseLogo.tsx",
+    "./schedule-day-list": "./src/ScheduleDayList.tsx",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "lint": "eslint src --max-warnings=0",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lucide-react": "0.468.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.1.0",
+    "@types/react": "19.0.3",
+    "@types/react-dom": "19.0.2",
+    "jsdom": "25.0.1",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "typescript": "5.9.3",
+    "vitest": "4.1.10"
+  },
+  "peerDependencies": {
+    "@bellframe/core": "workspace:*",
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0"
+  },
+  "license": "AGPL-3.0-only"
+}

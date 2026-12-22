@@ -1,0 +1,37 @@
+{
+  "name": "@bellframe/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./auth": "./src/auth.ts",
+    "./cache": "./src/cache.ts",
+    "./calculator": "./src/calculator.ts",
+    "./constants": "./src/constants.ts",
+    "./contracts": "./src/contracts.ts",
+    "./date-time": "./src/date-time.ts",
+    "./demo": "./src/demo.ts",
+    "./focus-timer": "./src/focus-timer.ts",
+    "./formatters": "./src/formatters.ts",
+    "./grades": "./src/grades.ts",
+    "./schedule-engine": "./src/schedule-engine.ts",
+    "./settings": "./src/settings.ts",
+    "./units": "./src/units.ts",
+    "./validation": "./src/validation.ts"
+  },
+  "scripts": {
+    "lint": "eslint src --max-warnings=0",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "4.1.10",
+    "vitest": "4.1.10"
+  },
+  "license": "AGPL-3.0-only"
+}
