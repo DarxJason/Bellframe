@@ -1,6 +1,10 @@
 # Bellframe
 
-Bellframe gives staff a calendar for assigning school schedules and students a Chrome popup that counts down to the next class. A standalone TypeScript library provides the same kind of timing calculation for other applications.
+Bellframe is the open-source version of the scheduling software behind [TPSTime](https://github.com/JosFa1/tpstime). Staff can assign schedules by date and preview changes in the admin calendar. Students can see their current class and the countdown to the next one in a Chrome extension.
+
+## Origin and usage
+
+The maintainer estimates that **1,000+ people use the original TPSTime deployment each school day**. This estimate has not been independently verified. Bellframe has no confirmed usage figures of its own.
 
 [Run the apps](#run-the-apps) · [Try the library](#try-the-library) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -62,9 +66,7 @@ console.log(result.state, result.nextBlock?.name, result.secondsRemaining);
 
 The root check builds and tests the library and runs the example. The [app workspace](suite/) has a separate check. The [CI workflow](.github/workflows/ci.yml) defines separate jobs for both.
 
-## Origin and usage
-
-Bellframe is a generalized copy of scheduling software developed for [TPSTime](https://github.com/JosFa1/tpstime). The maintainer estimates that **more than 1,000 people use the original system each school day**. The link documents the project’s origin. The estimate has no independent verification and measures only the original deployment. Bellframe adoption has not been established.
+## What Bellframe includes
 
 The public edition includes the [admin client](suite/apps/admin/), [extension](suite/apps/extension/), [shared packages](suite/packages/) and [standalone engine](src/). It excludes the original website, hosted backend, production settings and school records. See the [maintenance guide](docs/maintenance.md) for how to document future use.
 
