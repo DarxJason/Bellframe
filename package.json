@@ -1,0 +1,18 @@
+{
+  "name": "bellframe",
+  "description": "Evaluate daily timetables and countdowns in any IANA time zone",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "author": "DarxJason",
+  "type": "module",
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "build": "tsc",
+    "test": "pnpm build && node --test test/*.test.js"
+  },
+  "dependencies": { "zod": "4.4.3" },
+  "devDependencies": { "typescript": "5.9.3" }
+}
